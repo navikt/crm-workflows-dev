@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   validate:
-    uses: navikt/crm-workflows-base/.github/workflows/validate.yml@e4dacb2f58ba530b6bf88ce9205345e844daf176
+    uses: navikt/crm-workflows-base/.github/workflows/validate.yml@d051c13b5b1a19191843b42c5491ca36e31c83fd
     with:
       pool-tag: ${{ github.event.inputs.pool-tag || 'ci-test' }}
       run-all-validations: ${{ inputs.run-all-validations || false }}
