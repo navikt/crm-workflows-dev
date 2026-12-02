@@ -1,6 +1,8 @@
 name: Validate Workflow
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
   push:
   workflow_dispatch:
     inputs:
