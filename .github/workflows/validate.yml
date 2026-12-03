@@ -31,7 +31,7 @@ jobs:
       DEV_HUB_SFDX_URL: ${{ secrets.CRM_PROD_SFDX_URL }}
       PACKAGE_KEY: ${{ secrets.CRM_PACKAGE_KEY }}
     permissions:
-      contents: read # Required to read repository contents for validation
+      contents: write # Required to set pull request to draft if needed
       packages: read # Required to read package information for validation
-      pull-requests: write # Required to add Pull Request comments from static code validation
+      pull-requests: write # Required to add Pull Request comments from static code validation and to set pull request to draft if needed
       security-events: write # Required to create and manage security events (static code validation)
