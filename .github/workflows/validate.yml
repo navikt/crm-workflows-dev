@@ -4,6 +4,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       pool-tag:
@@ -23,13 +25,15 @@ concurrency:
 
 jobs:
   validate:
-    uses: navikt/crm-workflows-base/.github/workflows/validate.yml@8faaadf5572e39014a7867cd330e18a20b68a661
+    uses: navikt/crm-workflows-base/.github/workflows/validate.yml@0ac5a5eadffa9b9e0aa122d933f36b956d3cee4f
     with:
       pool-tag: ${{ github.event.inputs.pool-tag || 'ci-test' }}
       run-all-validations: ${{ inputs.run-all-validations || false }}
+      app-client-id: ${{ vars.PLATFORM_TOKEN_APP_ID }}
     secrets:
       DEV_HUB_SFDX_URL: ${{ secrets.CRM_PROD_SFDX_URL }}
       PACKAGE_KEY: ${{ secrets.CRM_PACKAGE_KEY }}
+      APP_PRIVATE_KEY: ${{ secrets.PLATFORM_TOKEN_APP_PRIVATE_KEY }}
     permissions:
       contents: write # Required to set pull request to draft if needed
       packages: read # Required to read package information for validation
