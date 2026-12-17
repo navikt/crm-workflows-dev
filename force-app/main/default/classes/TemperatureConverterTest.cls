@@ -1,6 +1,6 @@
-@isTest
+@IsTest
 private class TemperatureConverterTest {
-    @isTest
+    @IsTest
     static void fahrenheitToCelsiusWarmTemp() {
         Decimal celsius = TemperatureConverter.FahrenheitToCelsius(70);
         Assert.areEqual(21.11, celsius, 'Warm temp test failed');
