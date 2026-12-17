@@ -23,7 +23,7 @@ private class TemperatureConverterTest {
     }
 
     @IsTest
-    static void FahrenheitToNegativeTemp() {
+    static void fahrenheitToNegativeTemp() {
         Decimal celsius = TemperatureConverter.FahrenheitToCelsius(-10);
         Assert.areEqual(-23.33, celsius, 'Negative temp test failed aaa');
     }
