@@ -1,16 +1,41 @@
 name: Validate Workflow
 
 on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches:
+      - main
   workflow_dispatch:
+    inputs:
+      pool-tag:
+        description: "The pool tag to use for the validation job"
+        required: true
+        default: "ci-test"
+      run-all-validations:
+        description: "Whether to run all validations"
+        required: true
+        type: boolean
+        default: false
 
 permissions: {}
 concurrency:
-    group: ${{ github.ref_name }}
-    cancel-in-progress: true
+  group: ${{ github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
-  test:
-    name: Test Job
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "Validating workflow"
+  validate:
+    uses: navikt/crm-workflows-base/.github/workflows/validate.yml@db92fed4d7e14cce6b553db9e3090212e82d2cef
+    with:
+      pool-tag: ${{ github.event.inputs.pool-tag || 'ci-test' }}
+      run-all-validations: ${{ inputs.run-all-validations || false }}
+      app-client-id: ${{ vars.PLATFORM_TOKEN_APP_ID }}
+    secrets:
+      DEV_HUB_SFDX_URL: ${{ secrets.CRM_PROD_SFDX_URL }}
+      PACKAGE_KEY: ${{ secrets.CRM_PACKAGE_KEY }}
+      APP_PRIVATE_KEY: ${{ secrets.PLATFORM_TOKEN_APP_PRIVATE_KEY }}
+    permissions:
+      contents: write # Required to set pull request to draft if needed
+      packages: read # Required to read package information for validation
+      pull-requests: write # Required to add Pull Request comments from static code validation and to set pull request to draft if needed
+      security-events: write # Required to create and manage security events (static code validation)
