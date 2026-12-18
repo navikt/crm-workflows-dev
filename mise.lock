@@ -70,7 +70,7 @@ url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip"
 
 [[tools."npm:@salesforce/cli"]]
 version = "2.163.3"
-aube = { path = ".mise/locks/npm-salesforce-cli/2.163.3~8ac329a8", digest = "sha256:d8566579dca532e700f53dfe679434faaa862296332633029414b10096444dad" }
+aube = { path = ".mise/locks/npm-salesforce-cli/2.163.3~8ac329a8", digest = "sha256:ae05a0940dfca075a1727a9cf449e5fd670dcdd3c4ef84226efebd720fb53dfc" }
 backend = "npm:@salesforce/cli"
 specifiers = ["2"]
 
